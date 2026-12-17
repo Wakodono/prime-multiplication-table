@@ -1,5 +1,20 @@
 export function primes (n) {
-    let list = [2]
+    let list = []
+    let current = 2
+    
+    while (list.length < n) {
+        let check = 2 // current is not prime if it's divisible by this value
+
+        while (current % check !== 0 && check < current) {
+            check += 1
+        }
+
+        if (current === check) { // if current and check are equal at the end we have a prime
+            list.push(current)
+        }
+
+        current += 1 // increment current and go again while the outer loop goes on
+    }
 
     return list
 }

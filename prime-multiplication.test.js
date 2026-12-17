@@ -7,3 +7,5 @@ test('N is 1', () => {
 test('N is 3', () => {
     expect(primes(3)).toEqual([2, 3, 5])
 })
+
+test('N is 5', () => {})
