@@ -18,3 +18,7 @@ export function primes (n) {
 
     return list
 }
+
+export function products (list) {
+    return list.map(multiplier => list.map(item => item * multiplier))
+}
