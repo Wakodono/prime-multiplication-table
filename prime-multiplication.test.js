@@ -1,4 +1,4 @@
-import { primes, products } from './prime-multiplication-table.js'
+import { primes, products, table } from './prime-multiplication-table.js'
 
 test('N is 1', () => {
     expect(primes(1)).toEqual([2])
@@ -21,5 +21,27 @@ describe('products', () => {
 
     test('one prime returns one row', () => {
         expect(products([2])).toEqual([[4]])
+    })
+})
+
+describe('table', () => {
+    test('return grid of products and labels', () => {
+        expect(table([2, 3, 5])).toEqual(
+            [
+                ['', 2, 3, 5],
+                [2, 4, 6, 10], 
+                [3, 6, 9, 15], 
+                [5, 10, 15, 25]
+            ]
+        )
+    })
+
+    test('return a single column and row', () => {
+        expect(table([2])).toEqual(
+            [
+                ['', 2],
+                [2, 4]
+            ]
+        )
     })
 })

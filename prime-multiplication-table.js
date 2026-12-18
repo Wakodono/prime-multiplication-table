@@ -22,3 +22,10 @@ export function primes (n) {
 export function products (list) {
     return list.map(multiplier => list.map(item => item * multiplier))
 }
+
+export function table (primes) {
+    const headerRow = [''].concat(primes)
+    const tableRows = products(primes).map((row, index) => [primes[index]].concat(row))
+
+    return [headerRow].concat(tableRows)
+}
