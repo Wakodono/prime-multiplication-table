@@ -1,4 +1,4 @@
-import { primes, products, table } from './prime-multiplication-table.js'
+import { primes, products, table, isValidN } from './prime-multiplication-table.js'
 
 test('N is 1', () => {
     expect(primes(1)).toEqual([2])
@@ -47,5 +47,20 @@ describe('table', () => {
                 [2, 4]
             ]
         )
+    })
+})
+
+describe('isValidN', () => {
+    test('accepts a whole number of at least 1', () => {
+        expect(isValidN(1)).toBe(true)
+        expect(isValidN('3')).toBe(true)
+    })
+
+    test('rejects missing, zero, negative, decimal, and words', () => {
+        expect(isValidN(undefined)).toBe(false)
+        expect(isValidN(0)).toBe(false)
+        expect(isValidN(-2)).toBe(false)
+        expect(isValidN(2.5)).toBe(false)
+        expect(isValidN('hello')).toBe(false)
     })
 })

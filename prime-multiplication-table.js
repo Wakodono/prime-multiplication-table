@@ -1,4 +1,5 @@
-const userInput = Number(process.argv[2])
+import readline from 'node:readline/promises'
+import { stdin as input, stdout as output } from 'node:process'
 
 export function primes (n) {
     let list = []
@@ -32,24 +33,48 @@ export function table (primes) {
     return [headerRow].concat(tableRows)
 }
 
-/*
-|      |  2   |  3   |  5   |
-|  2   |  4   |  6   |  10  |
-|  3   |  6   |  9   |  15  |
-|  5   |  10  |  15  |  25  |
-*/
+export function isValidN (value) {
+    const n = Number(value)
+    return Number.isInteger(n) && n >= 1
+}
 
-const grid = table(primes(userInput))
+export function printTable (grid) {
+    const lastRow = grid[grid.length - 1]
+    const biggest = lastRow[lastRow.length - 1]
+    const width = biggest.toString().length
 
+    grid.forEach(row => {
+        const paddedRow = row.map(cell => '  ' + cell.toString().padEnd(width) + '  ')
+        const printedLine = '|' + paddedRow.join('|') + '|'
+        console.log(printedLine)
+    })
+}
 
-const lastRow = grid[grid.length - 1]
-const biggest = lastRow[lastRow.length - 1]
-const width = biggest.toString().length
+async function readN () {
+    if (isValidN(process.argv[2])) {
+        return Number(process.argv[2])
+    }
 
-grid.forEach(row => {
+    const rl = readline.createInterface({ input, output })
+    let answer = await rl.question('Please enter a whole number N (at least 1): ')
 
-    const paddedRow = row.map(cell => '  ' + cell.toString().padEnd(width) + '  ')
-    const printedLine = '|' + paddedRow.join('|') + '|'
-    
-    console.log(printedLine)
-})
+    while (!isValidN(answer)) {
+        answer = await rl.question('That is not a whole number of at least 1. Please try again: ')
+    }
+
+    rl.close()
+    return Number(answer)
+}
+
+async function main () {
+    const n = await readN()
+    const grid = table(primes(n))
+    printTable(grid)
+}
+
+// Only run the program when this file is started with node.
+// Jest imports the file, and should not print a table or wait for input.
+const isDirectRun = process.argv[1] && process.argv[1].endsWith('prime-multiplication-table.js')
+if (isDirectRun) {
+    main()
+}
