@@ -12,6 +12,10 @@ test('N is 5', () => {
     expect(primes(5)).toEqual([2, 3, 5, 7, 11])
 })
 
+test('N is 10', () => {
+    expect(primes(10)).toEqual([2, 3, 5, 7, 11, 13, 17, 19, 23, 29])
+})
+
 describe('products', () => {
     test('returns 3 rows', () => {
         expect(products([2, 3, 5])).toEqual(

@@ -29,3 +29,24 @@ export function table (primes) {
 
     return [headerRow].concat(tableRows)
 }
+
+/*
+|      |  2   |  3   |  5   |
+|  2   |  4   |  6   |  10  |
+|  3   |  6   |  9   |  15  |
+|  5   |  10  |  15  |  25  |
+*/
+const grid = table(primes(11))
+
+
+const lastRow = grid[grid.length - 1]
+const biggest = lastRow[lastRow.length - 1]
+const width = biggest.toString().length
+
+grid.forEach(row => {
+
+    const paddedRow = row.map(cell => '  ' + cell.toString().padEnd(width) + '  ')
+    const printedLine = '|' + paddedRow.join('|') + '|'
+    
+    console.log(printedLine)
+})
