@@ -1,3 +1,5 @@
+const userInput = Number(process.argv[2])
+
 export function primes (n) {
     let list = []
     let current = 2
@@ -36,7 +38,8 @@ export function table (primes) {
 |  3   |  6   |  9   |  15  |
 |  5   |  10  |  15  |  25  |
 */
-const grid = table(primes(11))
+
+const grid = table(primes(userInput))
 
 
 const lastRow = grid[grid.length - 1]
