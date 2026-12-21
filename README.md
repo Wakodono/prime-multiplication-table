@@ -30,6 +30,12 @@ Run the tests:
 npm test
 ```
 
+## Example output
+
+This is the table for N = 11:
+
+![Multiplication table for the first 11 primes](images/n-11-table.png)
+
 ## What I am pleased with
 
 I wrote my own prime finder, using my previous JavaScript experience and worked through the task step by step. 
